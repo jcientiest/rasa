@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,200;0,400;0,700;1,200;1,400&display=swap');
+
+:root {
+  --font-dm-mono:    'DM Mono', monospace;
+  --font-fraunces:   'Fraunces', serif;
+  --font-cormorant:  'Cormorant Garamond', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #1A1007;
+  color: #F5EDD6;
+  font-family: var(--font-dm-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #1A1007; }
+::-webkit-scrollbar-thumb { background: #2C2215; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #E8660A; }
+
+/* Selection */
+::selection { background: rgba(232, 102, 10, 0.3); color: #F5EDD6; }
+
+/* Base input reset */
+input, textarea, select {
+  background: transparent;
+  outline: none;
+  font-family: var(--font-dm-mono);
+}
+
+@layer components {
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply px-6 py-3 bg-saffron text-coal text-xs tracking-widest uppercase font-medium
+           transition-all duration-300 hover:opacity-90 active:scale-95 cursor-pointer border-0;
+  }
+  .btn-secondary {
+    @apply px-6 py-3 border border-saffron/40 text-cream text-xs tracking-widest uppercase
+           transition-all duration-300 hover:border-saffron hover:text-saffron bg-transparent cursor-pointer;
+  }
+  .btn-ghost {
+    @apply px-4 py-2 text-smoke text-xs tracking-wider uppercase
+           transition-all duration-300 hover:text-cream bg-transparent cursor-pointer border-0;
+  }
+
+  /* ── Inputs ── */
+  .input-base {
+    @apply w-full bg-coal border border-white/10 text-cream px-4 py-3 text-sm
+           transition-colors duration-200 focus:border-saffron placeholder:text-smoke;
+  }
+  .input-label {
+    @apply block text-xs tracking-widest uppercase text-smoke mb-2;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-ash border border-white/5 transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-saffron/20;
+  }
+
+  /* ── Section ── */
+  .section-label {
+    @apply text-xs tracking-widest uppercase text-saffron flex items-center gap-3 mb-3
+           before:content-[''] before:w-8 before:h-px before:bg-saffron;
+  }
+  .section-title {
+    @apply font-serif text-cream font-light leading-none;
+  }
+
+  /* ── Tags / Badges ── */
+  .badge {
+    @apply text-xs tracking-wider px-3 py-1 border text-saffron border-saffron/30 uppercase;
+  }
+  .badge-green {
+    @apply text-xs tracking-wider px-3 py-1 border text-teal border-teal/30 uppercase;
+  }
+  .badge-solid {
+    @apply text-xs tracking-wider px-3 py-1 bg-saffron text-coal uppercase font-medium;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    @apply w-full h-px bg-gradient-to-r from-transparent via-saffron/30 to-transparent;
+  }
+
+  /* ── Tab ── */
+  .tab-btn {
+    @apply px-5 py-3.5 text-xs tracking-widest uppercase text-smoke cursor-pointer
+           border-b-2 border-transparent transition-all duration-300 whitespace-nowrap
+           hover:text-cream bg-transparent border-t-0 border-l-0 border-r-0;
+  }
+  .tab-btn-active {
+    @apply text-saffron border-b-saffron;
+  }
+
+  /* ── Stat block ── */
+  .stat-block {
+    @apply text-center px-6 py-5 border-r border-white/6 last:border-r-0;
+  }
+  .stat-val {
+    @apply font-serif text-saffron font-light text-3xl block;
+  }
+  .stat-lbl {
+    @apply text-xs tracking-widest uppercase text-smoke mt-1 block;
+  }
+
+  /* ── Skeleton ── */
+  .skeleton {
+    @apply bg-ash animate-pulse rounded;
+  }
+}
